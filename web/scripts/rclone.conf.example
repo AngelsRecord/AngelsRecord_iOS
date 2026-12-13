@@ -1,0 +1,10 @@
+# ~/.config/rclone/rclone.conf 에 붙여넣고 값 채우기
+# (또는 `rclone config` 대화형 설정에서 Cloudflare R2 선택)
+[r2]
+type = s3
+provider = Cloudflare
+access_key_id = 여기에_ACCESS_KEY_ID
+secret_access_key = 여기에_SECRET_ACCESS_KEY
+endpoint = https://여기에_ACCOUNT_ID.r2.cloudflarestorage.com
+acl = private
+no_check_bucket = true
