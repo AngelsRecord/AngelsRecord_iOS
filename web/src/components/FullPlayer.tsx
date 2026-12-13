@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Episode, Show } from '../types'
-import { RATES, type Player } from '../hooks/usePlayer'
+import type { Player } from '../hooks/usePlayer'
+import { RateMenu } from './RateMenu'
 import { formatDate, formatTime } from '../lib/format'
 import { Marquee } from './Marquee'
 import { Slider } from './Slider'
 import {
   AirPlayIcon,
   Back15Icon,
-  CheckIcon,
-  EllipsisIcon,
   Forward30Icon,
   ListIcon,
   PauseIcon,
@@ -27,14 +26,12 @@ interface Props {
 
 export function FullPlayer({ open, onClose, show, queue, player }: Props) {
   const [showList, setShowList] = useState(false)
-  const [rateMenu, setRateOpen] = useState(false)
   const [preview, setPreview] = useState<number | null>(null)
   const [dragY, setDragY] = useState(0)
   const sheet = useRef<HTMLDivElement>(null)
   const drag = useRef<{ y: number; t: number; dy: number } | null>(null)
 
   const ep = player.current
-  const rateOpen = rateMenu && open
 
   // 열려 있는 동안 뒤 페이지 스크롤 막기
   useEffect(() => {
@@ -113,39 +110,7 @@ export function FullPlayer({ open, onClose, show, queue, player }: Props) {
                   <Marquee className="fp-title" text={ep ? ep.title : ''} />
                   <span className="fp-author">{show.author}</span>
                 </div>
-                <div className="rate-wrap">
-                  <button
-                    className="chip-btn"
-                    onClick={() => setRateOpen((v) => !v)}
-                    aria-label={`재생 속도 ${player.rate}배`}
-                    aria-expanded={rateOpen}
-                  >
-                    {player.rate === 1 ? <EllipsisIcon size={18} /> : <span className="rate-label">{player.rate}×</span>}
-                  </button>
-                  {rateOpen && (
-                    <>
-                      <div className="menu-scrim" onClick={() => setRateOpen(false)} />
-                      <ul className="menu" role="menu">
-                        <li className="menu-heading">재생 속도</li>
-                        {RATES.map((r) => (
-                          <li key={r}>
-                            <button
-                              role="menuitemradio"
-                              aria-checked={player.rate === r}
-                              onClick={() => {
-                                player.setRate(r)
-                                setRateOpen(false)
-                              }}
-                            >
-                              <span className="menu-check">{player.rate === r && <CheckIcon />}</span>
-                              {r}x
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </div>
+                <RateMenu rate={player.rate} onChange={player.setRate} enabled={open} />
               </div>
             </div>
           </div>
@@ -219,7 +184,7 @@ export function FullPlayer({ open, onClose, show, queue, player }: Props) {
   )
 }
 
-function Playlist({
+export function Playlist({
   queue,
   currentFile,
   onPick,

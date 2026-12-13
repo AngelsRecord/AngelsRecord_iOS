@@ -7,7 +7,9 @@ iOS 앱(A'Cast)을 옮긴 모바일 웹앱입니다. 오디오는 **Cloudflare R
 - 이어듣기(에피소드별 위치 저장), 다음 회차 자동 재생, 마지막 에피소드 복원
 - 잠금화면 / 제어센터 / 이어폰 버튼 제어 (Media Session API), Safari에서 AirPlay
 - 아래로 쓸어서 플레이어 닫기, 다크 모드, 홈 화면에 추가(PWA)
-- 맥: 가운데 카드형 플레이어, 볼륨 슬라이더, 단축키 `Space` 재생/정지 · `←` 15초 뒤로 · `→` 30초 앞으로 · `Esc` 닫기
+- PC(창 너비 1024px 이상): 왼쪽 쇼 정보 고정 + 오른쪽 에피소드 목록, 하단 재생 바(탐색·배속·볼륨·AirPlay), 오른쪽 재생 목록 패널.
+  재생 바의 커버를 누르면 큰 플레이어가 카드로 열립니다.
+- 단축키: `Space` 재생/정지 · `←` 15초 뒤로 · `→` 30초 앞으로 · `Esc` 닫기
 
 ```
 web/
@@ -22,7 +24,7 @@ web/
 │  └─ rclone.conf.example
 └─ src/
    ├─ hooks/usePlayer.ts   AudioPlayerManager + PlayQueueManager 역할
-   └─ components/          Home, MiniPlayer, FullPlayer, Slider, Marquee, Icons
+   └─ components/          Home, MiniPlayer, FullPlayer, DesktopBar, QueuePanel, RateMenu, Slider, Marquee, Icons
 ```
 
 ## 로컬 실행

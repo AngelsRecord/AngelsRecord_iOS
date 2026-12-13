@@ -50,6 +50,9 @@ export function Home({ show, episodes, currentFile, isPlaying, onPlay }: Props) 
       </header>
 
       <section className="episodes" aria-label="에피소드 목록">
+        <h2 className="episodes-head">
+          에피소드 <span>{episodes.length}개</span>
+        </h2>
         {episodes.length === 0 && <p className="episodes-empty">아직 에피소드가 없어요.</p>}
         <ul>
           {episodes.map((ep) => {
@@ -68,6 +71,9 @@ export function Home({ show, episodes, currentFile, isPlaying, onPlay }: Props) 
                   </span>
                   {ep.description && <span className="ep-desc">{ep.description}</span>}
                   {ep.duration > 0 && <span className="ep-meta">{formatDuration(ep.duration)}</span>}
+                  <span className="ep-hover-play" aria-hidden="true">
+                    <PlayIcon size={14} />
+                  </span>
                 </button>
               </li>
             )

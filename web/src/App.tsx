@@ -4,6 +4,9 @@ import { usePlayer } from './hooks/usePlayer'
 import { Home } from './components/Home'
 import { MiniPlayer } from './components/MiniPlayer'
 import { FullPlayer } from './components/FullPlayer'
+import { DesktopBar } from './components/DesktopBar'
+import { QueuePanel } from './components/QueuePanel'
+import { DESKTOP_QUERY, useMediaQuery } from './hooks/useMediaQuery'
 
 /** 날짜가 모두 있으면 날짜순, 아니면 episodes.json 순서(= 회차순)를 따른다 */
 function toQueue(episodes: Episode[]): Episode[] {
@@ -17,6 +20,8 @@ export default function App() {
   const [show, setShow] = useState<Show | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [playerOpen, setPlayerOpen] = useState(false)
+  const [queueOpen, setQueueOpen] = useState(false)
+  const isDesktop = useMediaQuery(DESKTOP_QUERY)
 
   useEffect(() => {
     fetch('/episodes.json', { cache: 'no-cache' })
@@ -45,7 +50,10 @@ export default function App() {
         player.toggle()
       } else if (e.key === 'ArrowLeft') player.skip(-15)
       else if (e.key === 'ArrowRight') player.skip(30)
-      else if (e.key === 'Escape') setPlayerOpen(false)
+      else if (e.key === 'Escape') {
+        setPlayerOpen(false)
+        setQueueOpen(false)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -68,7 +76,11 @@ export default function App() {
   }
 
   return (
-    <div className={`app ${player.current ? 'has-mini' : ''}`}>
+    <div
+      className={`app ${isDesktop ? 'is-desktop has-bar' : player.current ? 'has-mini' : ''} ${
+        isDesktop && queueOpen ? 'has-queue' : ''
+      }`}
+    >
       <Home
         show={show}
         episodes={newestFirst}
@@ -78,7 +90,26 @@ export default function App() {
           player.playEpisode(file)
         }}
       />
-      <MiniPlayer show={show} player={player} onOpen={() => setPlayerOpen(true)} />
+      {isDesktop ? (
+        <>
+          <DesktopBar
+            show={show}
+            player={player}
+            queueOpen={queueOpen}
+            onToggleQueue={() => setQueueOpen((v) => !v)}
+            onOpenPlayer={() => setPlayerOpen(true)}
+          />
+          <QueuePanel
+            open={queueOpen}
+            queue={queue}
+            currentFile={player.current?.file ?? null}
+            onPick={player.playEpisode}
+            onClose={() => setQueueOpen(false)}
+          />
+        </>
+      ) : (
+        <MiniPlayer show={show} player={player} onOpen={() => setPlayerOpen(true)} />
+      )}
       <FullPlayer
         open={playerOpen && !!player.current}
         onClose={() => setPlayerOpen(false)}

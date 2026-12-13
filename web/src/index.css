@@ -851,3 +851,391 @@ ol {
     padding-right: 32px;
   }
 }
+
+/* ───────── 공통: 메뉴 위로 열기, PC 전용 요소 기본 숨김 ───────── */
+
+.rate-above .menu {
+  top: auto;
+  bottom: 40px;
+  transform-origin: bottom right;
+}
+.episodes-head,
+.ep-hover-play {
+  display: none;
+}
+
+/* ───────── PC (1024px 이상): 2단 + 하단 재생 바 + 재생 목록 패널 ───────── */
+
+@media (min-width: 1024px) {
+  .app.is-desktop .home {
+    display: grid;
+    grid-template-columns: clamp(340px, 30vw, 420px) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+  .app.is-desktop .navbar {
+    display: none;
+  }
+
+  /* 왼쪽: 쇼 정보 고정 */
+  .app.is-desktop .hero {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    justify-content: safe center;
+    padding: 40px 36px 128px;
+  }
+  .app.is-desktop .hero-gradient {
+    height: 100%;
+  }
+  .app.is-desktop .hero-cover {
+    width: min(100%, 280px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .app.is-desktop .hero-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 24px;
+  }
+  .app.is-desktop .hero-author {
+    font-size: 15px;
+    color: var(--sub-strong);
+  }
+  .app.is-desktop .hero-play {
+    width: min(100%, 280px);
+    padding: 11px 0;
+    font-size: 15px;
+  }
+  .app.is-desktop .hero-play:hover {
+    background: color-mix(in srgb, var(--btn) 100%, var(--text) 6%);
+  }
+  .app.is-desktop .hero-desc {
+    max-width: 280px;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--sub-strong);
+  }
+
+  /* 오른쪽: 에피소드 목록 */
+  .app.is-desktop .episodes {
+    padding: 56px 32px 128px;
+    transition: padding-right 0.35s var(--ease);
+  }
+  .app.is-desktop.has-queue .episodes {
+    padding-right: calc(360px + 32px);
+  }
+  .app.is-desktop .episodes ul,
+  .app.is-desktop .episodes-head {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .app.is-desktop .episodes-head {
+    display: block;
+    padding: 0 20px 12px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .episodes-head span {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--sub-strong);
+    margin-left: 6px;
+  }
+  .app.is-desktop .ep-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px;
+    column-gap: 24px;
+    row-gap: 2px;
+    border-radius: 10px;
+    padding: 14px 20px;
+  }
+  .app.is-desktop .ep-row > :not(.ep-meta, .ep-hover-play) {
+    grid-column: 1;
+  }
+  .app.is-desktop .ep-title {
+    -webkit-line-clamp: 1;
+    margin-bottom: 2px;
+  }
+  .app.is-desktop .ep-desc {
+    -webkit-line-clamp: 1;
+    color: var(--sub-strong);
+  }
+  .app.is-desktop .ep-meta {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    justify-self: end;
+    margin: 0;
+    font-size: 13px;
+    color: var(--sub-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .app.is-desktop .ep-hover-play {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .app.is-desktop .ep-hover-play svg {
+    margin-left: 2px;
+  }
+  .app.is-desktop .ep-row:hover .ep-hover-play,
+  .app.is-desktop .ep-row:focus-visible .ep-hover-play {
+    opacity: 1;
+    transform: none;
+  }
+  .app.is-desktop .ep-row:hover .ep-meta,
+  .app.is-desktop .ep-row:focus-visible .ep-meta {
+    visibility: hidden;
+  }
+  .app.is-desktop .ep-row.is-active {
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+  }
+  .app.is-desktop .ep-row.is-active .ep-title {
+    color: var(--accent);
+  }
+  .app.is-desktop .episodes li + li .ep-row::before {
+    left: 20px;
+    right: 20px;
+  }
+  .app.is-desktop .ep-row:hover::before,
+  .app.is-desktop li:has(.ep-row:hover) + li .ep-row::before,
+  .app.is-desktop .ep-row.is-active::before,
+  .app.is-desktop li:has(.ep-row.is-active) + li .ep-row::before {
+    opacity: 0;
+  }
+}
+
+/* ───────── PC 하단 재생 바 ───────── */
+
+.dbar {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 88px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(400px, 560px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 0 20px;
+  background: var(--mini-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: 0 -0.5px 0 var(--sep);
+}
+.dbar-now {
+  min-width: 0;
+}
+.dbar-now-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 6px 10px 6px 6px;
+  border-radius: 10px;
+  text-align: left;
+  transition: background 0.15s;
+}
+.dbar-now-btn:hover {
+  background: var(--btn);
+}
+.dbar-cover {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.dbar-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dbar-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.dbar-sub {
+  font-size: 12px;
+  color: var(--sub-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dbar-empty {
+  font-size: 13px;
+  color: var(--sub-strong);
+  padding-left: 8px;
+}
+.dbar-center {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dbar-transport {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.dbar-transport .icon-btn {
+  width: 40px;
+  height: 40px;
+}
+.dbar-transport .dbar-play {
+  width: 46px;
+  height: 46px;
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--btn);
+}
+.dbar-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dbar-progress .slider {
+  flex: 1;
+  height: 16px;
+}
+.dbar .slider-track {
+  height: 5px;
+}
+.dbar .slider.is-dragging .slider-track,
+.dbar .slider:hover .slider-track {
+  height: 7px;
+}
+.dbar-time {
+  width: 56px;
+  font-size: 11px;
+  color: var(--sub-strong);
+  font-variant-numeric: tabular-nums;
+}
+.dbar-time:first-child {
+  text-align: right;
+}
+.dbar-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  color: var(--sub-strong);
+}
+.dbar-right .chip-btn {
+  height: 28px;
+  min-width: 44px;
+  color: var(--text);
+}
+.dbar-right .chip-btn:hover {
+  background: color-mix(in srgb, var(--chip) 100%, var(--text) 8%);
+}
+.dbar-volume {
+  display: flex;
+  align-items: center;
+  width: 150px;
+  margin-left: 4px;
+}
+.dbar-volume .icon-btn {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.dbar-volume .slider {
+  flex: 1;
+  height: 16px;
+}
+.dbar-queue.is-on {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* ───────── PC 재생 목록 패널 ───────── */
+
+.queue {
+  position: fixed;
+  z-index: 19;
+  top: 0;
+  right: 0;
+  bottom: 88px;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: -0.5px 0 0 var(--sep), -10px 0 30px rgba(0, 0, 0, 0.06);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.35s var(--ease), visibility 0s 0.35s;
+}
+.queue.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s var(--ease), visibility 0s;
+}
+.queue .playlist {
+  margin: 0;
+}
+.queue .playlist-heading {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 0 24px 12px;
+}
+.queue .playlist button {
+  padding: 10px 24px;
+}
+.queue .playlist button:hover {
+  background: var(--btn);
+}
+.queue-close {
+  position: absolute;
+  top: 26px;
+  right: 20px;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 2px 4px;
+}
+.queue-close:hover {
+  text-decoration: underline;
+}
+
+/* 한글은 단어 단위로 줄바꿈 */
+.hero-desc,
+.hero-title,
+.ep-title,
+.ep-desc,
+.episodes-empty {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 좁은 PC 창 (1024~1279px) */
+@media (max-width: 1279px) {
+  .dbar {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 440px) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .dbar-volume {
+    width: 104px;
+  }
+  .dbar-transport {
+    gap: 8px;
+  }
+}
